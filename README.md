@@ -37,7 +37,7 @@ The resource pack is required for the intended ball and technique item visuals.
 /vc bot on [red|blue]
 /vc bot off
 /vc guide
-/vc translate
+/vc translate [ru|en]
 /vc spawnball
 ```
 

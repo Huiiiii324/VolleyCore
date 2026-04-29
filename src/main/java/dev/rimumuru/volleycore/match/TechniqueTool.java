@@ -4,23 +4,21 @@ import org.bukkit.ChatColor;
 import org.bukkit.Material;
 
 public enum TechniqueTool {
-    RECEIVE(0, "receive", Material.SHIELD, ChatColor.AQUA + "Прием", HitType.RECEIVE),
-    SET(2, "set", Material.FEATHER, ChatColor.GREEN + "Пас", HitType.SET),
-    ATTACK(4, "attack", Material.IRON_SWORD, ChatColor.RED + "Атака", HitType.SPIKE),
-    BLOCK(6, "block", Material.IRON_BARS, ChatColor.BLUE + "Блок", HitType.BLOCK),
-    SERVE(8, "serve", Material.SLIME_BALL, ChatColor.GOLD + "Подача", HitType.SERVE);
+    RECEIVE(0, "receive", Material.SHIELD, HitType.RECEIVE),
+    SET(2, "set", Material.FEATHER, HitType.SET),
+    ATTACK(4, "attack", Material.IRON_SWORD, HitType.SPIKE),
+    BLOCK(6, "block", Material.IRON_BARS, HitType.BLOCK),
+    SERVE(8, "serve", Material.SLIME_BALL, HitType.SERVE);
 
     private final int slot;
     private final String key;
     private final Material material;
-    private final String displayName;
     private final HitType preferredHit;
 
-    TechniqueTool(int slot, String key, Material material, String displayName, HitType preferredHit) {
+    TechniqueTool(int slot, String key, Material material, HitType preferredHit) {
         this.slot = slot;
         this.key = key;
         this.material = material;
-        this.displayName = displayName;
         this.preferredHit = preferredHit;
     }
 
@@ -36,8 +34,24 @@ public enum TechniqueTool {
         return material;
     }
 
-    public String displayName() {
-        return displayName;
+    public String displayName(TechniqueLanguage language) {
+        TechniqueLanguage safeLanguage = language == null ? TechniqueLanguage.ENGLISH : language;
+        return switch (safeLanguage) {
+            case ENGLISH -> switch (this) {
+                case RECEIVE -> ChatColor.AQUA + "Receive";
+                case SET -> ChatColor.GREEN + "Set";
+                case ATTACK -> ChatColor.RED + "Attack";
+                case BLOCK -> ChatColor.BLUE + "Block";
+                case SERVE -> ChatColor.GOLD + "Serve";
+            };
+            case RUSSIAN -> switch (this) {
+                case RECEIVE -> ChatColor.AQUA + "Прием";
+                case SET -> ChatColor.GREEN + "Пас";
+                case ATTACK -> ChatColor.RED + "Атака";
+                case BLOCK -> ChatColor.BLUE + "Блок";
+                case SERVE -> ChatColor.GOLD + "Подача";
+            };
+        };
     }
 
     public HitType preferredHit() {

@@ -4,6 +4,7 @@ import dev.rimumuru.volleycore.VolleyCorePlugin;
 import dev.rimumuru.volleycore.arena.ArenaRuntime;
 import dev.rimumuru.volleycore.config.GameplayConfigRepository;
 import dev.rimumuru.volleycore.match.TeamSide;
+import dev.rimumuru.volleycore.match.TechniqueLanguage;
 import dev.rimumuru.volleycore.team.TeamProfile;
 import dev.rimumuru.volleycore.team.TeamRegistry;
 import org.bukkit.Bukkit;
@@ -40,7 +41,7 @@ public final class CoreRootCommand implements CommandExecutor, TabCompleter {
             sender.sendMessage(ChatColor.AQUA + "/vc bot off");
             sender.sendMessage(ChatColor.AQUA + "/vc team create|invite|accept|leave|captain|disband|info");
             sender.sendMessage(ChatColor.AQUA + "/vc guide");
-            sender.sendMessage(ChatColor.AQUA + "/vc translate");
+            sender.sendMessage(ChatColor.AQUA + "/vc translate [ru|en]");
             return true;
         }
         return switch (args[0].toLowerCase()) {
@@ -49,7 +50,7 @@ public final class CoreRootCommand implements CommandExecutor, TabCompleter {
             case "bot" -> handleBot(sender, args);
             case "team" -> handleTeam(sender, args);
             case "guide", "help" -> handleGuide(sender);
-            case "translate" -> handleTranslate(sender);
+            case "translate" -> handleTranslate(sender, args);
             case "spawnball" -> handleSpawnBall(sender);
             case "debugui" -> handleDebugUi(sender);
             default -> false;
@@ -66,9 +67,14 @@ public final class CoreRootCommand implements CommandExecutor, TabCompleter {
         return true;
     }
 
-    private boolean handleTranslate(CommandSender sender) {
-        plugin.arenaRuntimes().values().forEach(runtime -> runtime.matchSession().refreshTechniqueToolsForOnlinePlayers());
-        sender.sendMessage(ChatColor.GREEN + "Описания игровых предметов обновлены на русском.");
+    private boolean handleTranslate(CommandSender sender, String[] args) {
+        TechniqueLanguage requested = args.length >= 2 ? TechniqueLanguage.fromArgument(args[1]) : null;
+        if (args.length >= 2 && requested == null) {
+            sender.sendMessage(ChatColor.RED + "Use /vc translate, /vc translate ru or /vc translate en.");
+            return true;
+        }
+        TechniqueLanguage language = requested == null ? plugin.toggleTechniqueLanguage() : plugin.setTechniqueLanguage(requested);
+        sender.sendMessage(ChatColor.GREEN + "Technique item language: " + language.displayName() + ".");
         return true;
     }
 
@@ -389,6 +395,9 @@ public final class CoreRootCommand implements CommandExecutor, TabCompleter {
         } else if (args.length == 2 && "bot".equalsIgnoreCase(args[0])) {
             suggestions.add("on");
             suggestions.add("off");
+        } else if (args.length == 2 && "translate".equalsIgnoreCase(args[0])) {
+            suggestions.add("ru");
+            suggestions.add("en");
         } else if (args.length == 3 && "bot".equalsIgnoreCase(args[0]) && "on".equalsIgnoreCase(args[1])) {
             suggestions.add("red");
             suggestions.add("blue");

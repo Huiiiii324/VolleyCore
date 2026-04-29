@@ -485,35 +485,60 @@ public final class MatchSession {
     private ItemStack techniqueItem(TechniqueTool tool) {
         ItemStack stack = new ItemStack(tool.material());
         ItemMeta meta = stack.getItemMeta();
-        meta.setDisplayName(tool.displayName());
+        TechniqueLanguage language = plugin.techniqueLanguage();
+        meta.setDisplayName(tool.displayName(language));
         meta.getPersistentDataContainer().set(techniqueKey, PersistentDataType.STRING, tool.key());
         meta.setItemModel(new NamespacedKey(plugin, tool.key()));
-        meta.setLore(techniqueLore(tool));
+        meta.setLore(techniqueLore(tool, language));
         stack.setItemMeta(meta);
         return stack;
     }
 
-    private java.util.List<String> techniqueLore(TechniqueTool tool) {
+    private java.util.List<String> techniqueLore(TechniqueTool tool, TechniqueLanguage language) {
+        if (language == TechniqueLanguage.RUSSIAN) {
+            return switch (tool) {
+                case RECEIVE -> java.util.List.of(
+                        ChatColor.GRAY + "Выбери предмет и отбивай мяч.",
+                        ChatColor.DARK_GRAY + "Shift: более контролируемый прием"
+                );
+                case SET -> java.util.List.of(
+                        ChatColor.GRAY + "Пас работает в переднем секторе игрока.",
+                        ChatColor.DARK_GRAY + "Лучше подходит для подготовки атаки"
+                );
+                case ATTACK -> java.util.List.of(
+                        ChatColor.GRAY + "ЛКМ в прыжке начинает заряд атаки.",
+                        ChatColor.DARK_GRAY + "Повторный ЛКМ выпускает удар"
+                );
+                case BLOCK -> java.util.List.of(
+                        ChatColor.GRAY + "Прыгни у сетки с выбранным блоком.",
+                        ChatColor.DARK_GRAY + "Контакт с мячом происходит автоматически"
+                );
+                case SERVE -> java.util.List.of(
+                        ChatColor.GRAY + "ПКМ ставит frozen-мяч перед тобой.",
+                        ChatColor.DARK_GRAY + "Затем подай ЛКМ или ПКМ"
+                );
+            };
+        }
         return switch (tool) {
             case RECEIVE -> java.util.List.of(
-                    ChatColor.GRAY + "Выбери предмет и отбивай мяч.",
-                    ChatColor.DARK_GRAY + "Shift: более контролируемый прием"
+                    ChatColor.GRAY + "Select this item and receive the ball.",
+                    ChatColor.DARK_GRAY + "Sneak: more controlled receive"
             );
             case SET -> java.util.List.of(
-                    ChatColor.GRAY + "Пас работает в переднем секторе игрока.",
-                    ChatColor.DARK_GRAY + "Лучше подходит для подготовки атаки"
+                    ChatColor.GRAY + "Set works in the front cone.",
+                    ChatColor.DARK_GRAY + "Best for preparing an attack"
             );
             case ATTACK -> java.util.List.of(
-                    ChatColor.GRAY + "ЛКМ в прыжке начинает заряд атаки.",
-                    ChatColor.DARK_GRAY + "Повторный ЛКМ выпускает удар"
+                    ChatColor.GRAY + "Left click while jumping to charge.",
+                    ChatColor.DARK_GRAY + "Left click again to release"
             );
             case BLOCK -> java.util.List.of(
-                    ChatColor.GRAY + "Прыгни у сетки с выбранным блоком.",
-                    ChatColor.DARK_GRAY + "Контакт с мячом происходит автоматически"
+                    ChatColor.GRAY + "Jump near the net with Block selected.",
+                    ChatColor.DARK_GRAY + "Ball contact is handled automatically"
             );
             case SERVE -> java.util.List.of(
-                    ChatColor.GRAY + "ПКМ ставит frozen-мяч перед тобой.",
-                    ChatColor.DARK_GRAY + "Затем подай ЛКМ или ПКМ"
+                    ChatColor.GRAY + "Right click to place a frozen ball.",
+                    ChatColor.DARK_GRAY + "Then serve with left or right click"
             );
         };
     }

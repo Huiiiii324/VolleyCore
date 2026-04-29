@@ -1,5 +1,5 @@
 name: VolleyCore
-version: 1.3.17
+version: 1.3.18
 main: dev.rimumuru.volleycore.VolleyCorePlugin
 api-version: '1.21'
 authors: [RIMUMURU]

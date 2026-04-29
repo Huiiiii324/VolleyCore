@@ -6,7 +6,7 @@
 
     <groupId>dev.rimumuru</groupId>
     <artifactId>VolleyCore</artifactId>
-    <version>1.3.17</version>
+    <version>1.3.18</version>
     <name>VolleyCore</name>
     <description>Paper/Spigot volleyball plugin authored and maintained by RIMUMURU.</description>
     <inceptionYear>2026</inceptionYear>

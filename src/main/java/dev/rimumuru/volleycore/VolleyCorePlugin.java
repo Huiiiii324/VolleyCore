@@ -14,6 +14,7 @@ import dev.rimumuru.volleycore.listener.GuiListener;
 import dev.rimumuru.volleycore.listener.MatchInteractionListener;
 import dev.rimumuru.volleycore.listener.PlayerFlowListener;
 import dev.rimumuru.volleycore.listener.CommandFallbackListener;
+import dev.rimumuru.volleycore.match.TechniqueLanguage;
 import dev.rimumuru.volleycore.plugin.WorldSanitizer;
 import dev.rimumuru.volleycore.team.TeamRegistry;
 import dev.rimumuru.volleycore.ui.ArenaSetupView;
@@ -40,6 +41,7 @@ public final class VolleyCorePlugin extends JavaPlugin {
     private LineupView lineupView;
     private GuideView guideView;
     private ArenaPreviewService arenaPreviewService;
+    private TechniqueLanguage techniqueLanguage = TechniqueLanguage.ENGLISH;
 
     @Override
     public void onEnable() {
@@ -142,6 +144,20 @@ public final class VolleyCorePlugin extends JavaPlugin {
 
     public ArenaPreviewService arenaPreviewService() {
         return arenaPreviewService;
+    }
+
+    public TechniqueLanguage techniqueLanguage() {
+        return techniqueLanguage;
+    }
+
+    public TechniqueLanguage setTechniqueLanguage(TechniqueLanguage techniqueLanguage) {
+        this.techniqueLanguage = techniqueLanguage == null ? TechniqueLanguage.ENGLISH : techniqueLanguage;
+        arenaRuntimes.values().forEach(runtime -> runtime.matchSession().refreshTechniqueToolsForOnlinePlayers());
+        return this.techniqueLanguage;
+    }
+
+    public TechniqueLanguage toggleTechniqueLanguage() {
+        return setTechniqueLanguage(techniqueLanguage.opposite());
     }
 
     public void upsertArena(ArenaProfile profile) {
