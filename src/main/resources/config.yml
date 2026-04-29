@@ -1,0 +1,3 @@
+# VolleyCore keeps its main runtime data in arenas.yml, rules.yml,
+# gameplay.yml and locale.yml. This file exists only as a minimal
+# plugin root config placeholder for server compatibility.

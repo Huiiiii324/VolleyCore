@@ -1,0 +1,68 @@
+*.com
+*.class
+*.dll
+*.exe
+*.o
+*.so
+*.app
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Icon?
+ehthumbs.db
+Thumbs.db
+
+# Eclipse stuff
+.classpath
+.project
+.settings/
+
+# netbeans
+nbproject/
+nbactions.xml
+
+# we use maven!
+build.xml
+
+# maven
+target/
+dependency-reduced-pom.xml
+
+# local build/test scratch
+build.log
+*.log
+javac-args.txt
+javac-build-args.txt
+javac-errors.txt
+javac-out.txt
+mvn-version.txt
+echo-test.txt
+
+# release artifacts are uploaded to GitHub Releases, not committed
+*.jar
+*.zip
+release/
+release-assets/
+
+# vim
+.*.sw[a-p]
+
+# various other potential build files
+build/
+bin/
+dist/
+manifest.mf
+
+# Mac filesystem dust
+.DS_Store/
+
+# intellij
+*.iml
+*.ipr
+*.iws
+.idea/
+
+# Linux temp files
+*~
